@@ -1,6 +1,7 @@
 package com.ezzenix.chatanimation.config;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -52,7 +53,9 @@ public class ModConfigScreen extends Screen {
 		}).bounds(x-spacingX, y+spacingY*5, buttonWidth, buttonHeight).build());
 
 		this.addRenderableWidget(Button.builder(Component.literal("Done"), button -> {
-			this.close();
+			if (this.minecraft != null) {
+				this.minecraft.setScreen(null);
+			}
 		}).bounds(x+spacingX, y+spacingY*5, buttonWidth, buttonHeight).build());
 	}
 
@@ -89,10 +92,20 @@ public class ModConfigScreen extends Screen {
 		this.addRenderableWidget(widget);
 	}
 
-	public void close() {
+	@Override
+	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+		this.renderBackground(guiGraphics);
+		super.render(guiGraphics, mouseX, mouseY, partialTick);
+	}
+
+	@Override
+	public void removed() {
 		config.save();
-		if (this.minecraft != null) {
-			this.minecraft.setScreen(parentScreen);
-		}
+	}
+
+	@Override
+	public void onClose() {
+		if (this.minecraft == null) return;
+		this.minecraft.setScreen(parentScreen);
 	}
 }

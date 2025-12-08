@@ -38,14 +38,14 @@ public class ChatComponentMixin {
 	}
 
 	@Inject(method = "render", at = @At("HEAD"))
-	private void onRenderStart(GuiGraphics context, int currentTick, int mouseX, int mouseY, boolean focused, CallbackInfo ci) {
+	private void onRenderStart(GuiGraphics context, int tickCount, int mouseX, int mouseY, CallbackInfo ci) {
 		float displacement = calculateDisplacement();
 		context.pose().pushPose();
 		context.pose().translate(0f, displacement, 0f);
 	}
 
 	@Inject(method = "render", at = @At("TAIL"))
-	private void onRenderEnd(GuiGraphics context, int currentTick, int mouseX, int mouseY, boolean focused, CallbackInfo ci) {
+	private void onRenderEnd(GuiGraphics context, int tickCount, int mouseX, int mouseY, CallbackInfo ci) {
 		context.pose().popPose();
 	}
 

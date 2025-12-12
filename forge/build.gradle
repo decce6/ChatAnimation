@@ -1,6 +1,8 @@
 plugins {
     id 'multiloader-loader'
     id 'net.neoforged.moddev.legacyforge'
+    id 'com.modrinth.minotaur'
+    id 'net.darkhax.curseforgegradle'
 }
 
 mixin {
@@ -54,4 +56,24 @@ jar {
     manifest.attributes([
             "MixinConfigs": "${mod_id}.mixins.json"
     ])
+}
+
+tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+    group = "publishing"
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    def file = upload(892086, reobfJar)
+    file.releaseType = "release"
+    file.addModLoader("forge")
+    file.gameVersions = ["1.20.1"]
+    file.changelog = "Changes"
+}
+
+modrinth {
+    token = System.getenv("MODRINTH_TOKEN")
+    projectId = "chatanimation"
+    versionName = "Chat Animation ${version}"
+    uploadFile = reobfJar
+    loaders = ["forge"]
+    gameVersions = ["1.20.1"]
 }
